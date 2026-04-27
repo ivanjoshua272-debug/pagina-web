@@ -5,7 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Barber Shop - Barbería Premium</title>
     
+    <!-- Fuentes Premium de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;700&family=Bodoni+Moda:wght@400;700&display=swap" rel="stylesheet">
+    
     <style>
+        /* 
+        ========================================
+        INSTRUCCIONES PARA CAMBIAR IMÁGENES DE FONDO
+        ========================================
+        
+        Para usar TUS PROPIAS imágenes:
+        1. Descarga imágenes de barbería de Unsplash/Pexels
+        2. Sube las imágenes a la misma carpeta que index.html
+        3. Reemplaza las URLs en las secciones marcadas abajo
+        
+        Ejemplo:
+        - En lugar de: url('https://images.unsplash.com/...')
+        - Usa: url('mi-imagen.jpg')
+        
+        Imágenes recomendadas para descargar:
+        - Hero: Barbería clásica, silla de barbero, interior elegante
+        - Servicios: Interior moderno de barbería
+        - Galería: Herramientas de barbero (tijeras, navajas)
+        
+        Busca en:
+        - unsplash.com/s/photos/barbershop
+        - pexels.com/search/barber
+        ========================================
+        */
+        
         * {
             margin: 0;
             padding: 0;
@@ -13,135 +43,220 @@
         }
 
         :root {
-            --primary: #1a1a1a;
-            --secondary: #ffd700;
-            --accent: #e74c3c;
-            --light: #f8f9fa;
-            --dark: #0a0a0a;
-            --text: #2c3e50;
-            --border: #e0e0e0;
+            --gold-primary: #D4AF37;
+            --gold-light: #F4E4C1;
+            --gold-dark: #9A7B2F;
+            --black: #0A0A0A;
+            --charcoal: #1C1C1C;
+            --white: #FFFFFF;
+            --cream: #FAF8F3;
+            --shadow-gold: rgba(212, 175, 55, 0.3);
+            --shadow-dark: rgba(0, 0, 0, 0.5);
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text);
-            background-color: var(--light);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            color: var(--charcoal);
+            background-color: var(--cream);
+            overflow-x: hidden;
         }
 
-        /* ========== HEADER STICKY ========== */
+        /* ========== HEADER NAVIGATION ========== */
         header {
-            background: linear-gradient(135deg, var(--primary) 0%, #0d0d0d 100%);
+            background: linear-gradient(180deg, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0.95) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             color: white;
-            padding: 1.2rem 0;
-            position: sticky;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
             top: 0;
-            z-index: 100;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 0.6rem 0;
+            background: rgba(10,10,10,0.98);
         }
 
         .header-container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 3rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .logo {
-            font-size: 1.6rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-            color: var(--secondary);
-            text-transform: uppercase;
+            font-family: 'Bodoni Moda', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--gold-primary);
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 30px var(--shadow-gold);
         }
 
         .logo-icon {
-            font-size: 1.8rem;
+            font-size: 2.2rem;
+            filter: drop-shadow(0 0 10px var(--shadow-gold));
         }
 
-        /* ========== NAVEGACIÓN ========== */
         nav ul {
             list-style: none;
             display: flex;
-            gap: 2.5rem;
+            gap: 3rem;
         }
 
         nav a {
-            color: white;
+            color: var(--white);
             text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
             text-transform: uppercase;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
             position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        nav a::after {
+        nav a::before {
             content: '';
             position: absolute;
-            bottom: -5px;
-            left: 0;
+            bottom: -8px;
+            left: 50%;
             width: 0;
             height: 2px;
-            background: var(--secondary);
-            transition: width 0.3s ease;
-        }
-
-        nav a:hover::after {
-            width: 100%;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(-50%);
         }
 
         nav a:hover {
-            color: var(--secondary);
+            color: var(--gold-primary);
+            text-shadow: 0 0 20px var(--shadow-gold);
         }
 
-        /* ========== MAIN ========== */
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
+        nav a:hover::before {
+            width: 100%;
         }
 
-        /* ========== HERO ========== */
+        /* ========== HERO SECTION ========== */
         .hero {
-            background: linear-gradient(135deg, rgba(26,26,26,0.95) 0%, rgba(10,10,10,0.95) 100%), 
-                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="dots" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="2" fill="%23ffd70020"/></pattern></defs><rect width="1200" height="600" fill="%231a1a1a"/><rect width="1200" height="600" fill="url(%23dots)"/></svg>');
+            position: relative;
+            background: 
+                linear-gradient(135deg, 
+                    rgba(10,10,10,0.85) 0%, 
+                    rgba(28,28,28,0.75) 50%, 
+                    rgba(10,10,10,0.85) 100%),
+                url('hero-barbershop.jpg'),
+                /* Imagen de respaldo si la tuya no carga */
+                url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1920&q=80');
+            /* 
+            ✅ INSTRUCCIONES:
+            
+            1. Renombra tu imagen exactamente así: hero-barbershop.jpg
+            2. Ponla en la MISMA carpeta que index.html
+            3. Ambos archivos deben estar juntos:
+               📁 Carpeta/
+                 ├── index.html
+                 └── hero-barbershop.jpg
+            
+            SOLUCIÓN DE PROBLEMAS:
+            - Si no aparece: verifica que el nombre sea EXACTO (minúsculas, sin espacios)
+            - Si es .png: cambia arriba a hero-barbershop.png
+            - Prueba recargando con CTRL + F5 (limpia caché)
+            */
             background-size: cover;
             background-position: center;
+            background-attachment: fixed; /* Efecto parallax */
             color: white;
-            padding: 8rem 2rem;
+            padding: 14rem 2rem 10rem;
             text-align: center;
-            position: relative;
             overflow: hidden;
+            margin-top: 80px;
         }
 
         .hero::before {
             content: '';
             position: absolute;
-            top: 0;
-            right: 0;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
-            border-radius: 50%;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, 
+                rgba(212, 175, 55, 0.15) 0%, 
+                transparent 50%);
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(5%, 5%) scale(1.1); }
         }
 
         .hero-content {
             position: relative;
             z-index: 2;
-            animation: fadeInUp 0.8s ease;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--gold-light);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            font-style: italic;
+            letter-spacing: 3px;
+        }
+
+        .hero h1 {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 6rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold-primary);
+            letter-spacing: 8px;
+            font-weight: 900;
+            text-shadow: 0 0 40px var(--shadow-gold),
+                         0 10px 30px rgba(0,0,0,0.8);
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+            line-height: 1.1;
+        }
+
+        .hero-tagline {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 3rem;
+            color: var(--gold-light);
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.7s forwards;
+            font-style: italic;
+            font-weight: 300;
         }
 
         @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(30px);
+                transform: translateY(40px);
             }
             to {
                 opacity: 1;
@@ -149,112 +264,160 @@
             }
         }
 
-        .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            color: var(--secondary);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            font-weight: 900;
-            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
-        }
-
-        .hero p {
-            font-size: 1.4rem;
-            margin-bottom: 2rem;
-            font-style: italic;
-            color: #ddd;
-        }
-
         .cta-buttons {
             display: flex;
-            gap: 1.5rem;
+            gap: 2rem;
             justify-content: center;
             flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.9s forwards;
         }
 
         .btn {
             display: inline-block;
-            padding: 1rem 2.5rem;
-            background: var(--secondary);
-            color: var(--primary);
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+            color: var(--black);
             text-decoration: none;
-            border-radius: 50px;
+            border-radius: 0;
             font-weight: 700;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border: 2px solid var(--secondary);
-            cursor: pointer;
             font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 2px solid var(--gold-primary);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px var(--shadow-dark);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
         }
 
         .btn:hover {
-            background: transparent;
-            color: var(--secondary);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px var(--shadow-gold);
+            border-color: var(--gold-light);
         }
 
         .btn-secondary {
             background: transparent;
-            color: var(--secondary);
-            border: 2px solid var(--secondary);
+            color: var(--gold-primary);
+            border: 2px solid var(--gold-primary);
         }
 
         .btn-secondary:hover {
-            background: var(--secondary);
-            color: var(--primary);
+            background: var(--gold-primary);
+            color: var(--black);
         }
 
-        /* ========== SECCIONES ========== */
+        /* ========== SCROLL ANIMATIONS ========== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== SECTIONS ========== */
         section {
-            padding: 5rem 2rem;
-            margin: 3rem 0;
+            padding: 8rem 2rem;
+            position: relative;
         }
 
         section h2 {
-            font-size: 3rem;
-            color: var(--primary);
+            font-family: 'Bodoni Moda', serif;
+            font-size: 4rem;
+            color: var(--black);
             margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 800;
+            text-align: center;
+            letter-spacing: 4px;
+            font-weight: 900;
             position: relative;
-            padding-bottom: 1.5rem;
+            padding-bottom: 2rem;
         }
 
         section h2::after {
             content: '';
             position: absolute;
             bottom: 0;
-            left: 0;
-            width: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
             height: 4px;
-            background: var(--secondary);
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            box-shadow: 0 0 20px var(--shadow-gold);
         }
 
         section > p {
-            font-size: 1.1rem;
-            color: #666;
-            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            font-weight: 300;
         }
 
-        /* ========== SERVICIOS GRID ========== */
+        /* ========== SERVICIOS ========== */
+        #servicios {
+            background: linear-gradient(180deg, var(--cream) 0%, #FFFFFF 100%);
+            position: relative;
+        }
+
+        #servicios::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('servicios-bg.jpg');
+            /* 
+            ✅ IMAGEN: servicios-bg.jpg (afeitado profesional)
+            Opacidad aumentada para que se vea más
+            */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            opacity: 0.25; /* Mucho más visible ahora */
+            z-index: 0;
+        }
+
         .servicios-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2.5rem;
-            margin-top: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
         }
 
         .servicio-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
-            border-left: 6px solid var(--secondary);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
         }
@@ -263,224 +426,415 @@
             content: '';
             position: absolute;
             top: 0;
-            right: -50px;
-            width: 100px;
-            height: 100px;
-            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(212, 175, 55, 0.1), 
+                transparent);
+            transition: left 0.7s ease;
+        }
+
+        .servicio-card:hover::before {
+            left: 100%;
         }
 
         .servicio-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-            border-left-color: var(--accent);
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+            border-color: var(--gold-primary);
+            background: rgba(255, 255, 255, 0.95);
         }
 
         .servicio-card h3 {
-            color: var(--accent);
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--black);
+            margin-bottom: 1.2rem;
             font-weight: 700;
+            letter-spacing: 1px;
         }
 
         .servicio-card p {
-            color: #666;
+            color: #555;
             margin-bottom: 1.5rem;
-            line-height: 1.8;
+            font-size: 1rem;
+            line-height: 1.7;
         }
 
         .precio {
-            font-size: 2rem;
-            color: var(--secondary);
-            font-weight: 900;
-            margin-top: 1rem;
+            font-family: 'Bodoni Moda', serif;
+            font-size: 2.2rem;
+            color: var(--gold-primary);
+            font-weight: 700;
+            margin-top: 1.5rem;
+            text-shadow: 0 0 20px var(--shadow-gold);
         }
 
         /* ========== NOSOTROS ========== */
+        #nosotros {
+            background: linear-gradient(135deg, var(--black) 0%, var(--charcoal) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #nosotros::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('nosotros-bg.jpg');
+            /* 
+            ✅ IMAGEN: nosotros-bg.jpg (interior de barbería)
+            Opacidad aumentada para mejor visibilidad
+            */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            opacity: 0.30; /* Mucho más visible para mostrar el ambiente */
+            z-index: 0;
+        }
+
+        #nosotros > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        #nosotros h2 {
+            color: var(--gold-primary);
+        }
+
+        #nosotros > p {
+            color: var(--gold-light);
+        }
+
         .nosotros-content {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.5fr 1fr;
             gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
             align-items: center;
-            margin-top: 3rem;
         }
 
         .nosotros-text h3 {
-            color: var(--accent);
-            font-size: 2rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--gold-primary);
             margin-bottom: 1.5rem;
             font-weight: 700;
         }
 
         .nosotros-text p {
-            color: #666;
             margin-bottom: 1.5rem;
+            font-size: 1.1rem;
             line-height: 1.9;
-            font-size: 1.05rem;
+            color: var(--gold-light);
+            font-weight: 300;
         }
 
-        .nosotros-image {
-            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
-            height: 400px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 5rem;
-            font-weight: bold;
-            box-shadow: 0 15px 40px rgba(255,215,0,0.2);
-        }
-
-        /* ========== LISTA ========== */
         .razones-list {
             list-style: none;
-            margin: 2rem 0;
+            margin-top: 2rem;
         }
 
         .razones-list li {
-            padding: 1rem 0;
-            padding-left: 2.5rem;
+            padding: 1rem 0 1rem 2.5rem;
             position: relative;
-            color: #555;
             font-size: 1.05rem;
-            border-bottom: 1px solid #eee;
-            line-height: 1.8;
+            color: var(--gold-light);
+            transition: all 0.3s ease;
         }
 
-        .razones-list li:last-child {
-            border-bottom: none;
-        }
-
-        .razones-list li:before {
-            content: "✂";
+        .razones-list li::before {
+            content: '✓';
             position: absolute;
             left: 0;
-            color: var(--secondary);
-            font-weight: bold;
+            color: var(--gold-primary);
+            font-weight: 900;
             font-size: 1.3rem;
         }
 
+        .razones-list li:hover {
+            transform: translateX(10px);
+            color: white;
+        }
+
+        .nosotros-image {
+            font-size: 15rem;
+            text-align: center;
+            filter: drop-shadow(0 0 50px var(--shadow-gold));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
         /* ========== GALERÍA ========== */
+        #galeria {
+            background: var(--cream);
+            position: relative;
+        }
+
+        #galeria::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('galeria-bg.jpg');
+            /* 
+            ✅ IMAGEN: galeria-bg.jpg (fade profesional)
+            Esta es la imagen de Jose Pinto que subiste
+            Opacidad aumentada para mostrar el trabajo de calidad
+            */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            opacity: 0.15; /* Visible para mostrar el trabajo profesional */
+            z-index: 0;
+        }
+
+        #galeria > * {
+            position: relative;
+            z-index: 1;
+        }
+
         .galeria-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
-            margin-top: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
         }
 
         .galeria-item {
-            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
-            height: 300px;
-            border-radius: 12px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.3s ease;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, 
+                var(--charcoal) 0%, 
+                var(--black) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-size: 3rem;
-            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+            cursor: pointer;
             position: relative;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 3px solid transparent;
+            background-size: cover;
+            background-position: center;
         }
 
-        .galeria-item::after {
+        /* Imágenes individuales para cada recuadro */
+        .galeria-item:nth-child(1) {
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+                              url('https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=800&q=80');
+            /* Fade moderno con líneas precisas */
+        }
+
+        .galeria-item:nth-child(2) {
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+                              url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&q=80');
+            /* Corte clásico con textura */
+        }
+
+        .galeria-item:nth-child(3) {
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+                              url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800&q=80');
+            /* Afeitado de barba profesional */
+        }
+
+        .galeria-item:nth-child(4) {
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+                              url('https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=800&q=80');
+            /* Corte con degradado lateral */
+        }
+
+        .galeria-item:nth-child(5) {
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+                              url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=80');
+            /* Interior de barbería vintage */
+        }
+
+        .galeria-item:nth-child(6) {
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+                              url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=80');
+            /* Herramientas de barbero */
+        }
+
+        .galeria-item::before {
             content: '';
             position: absolute;
-            inset: 0;
-            background: rgba(0,0,0,0.3);
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, var(--gold-primary) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: all 0.6s ease;
             opacity: 0;
-            transition: opacity 0.3s ease;
+        }
+
+        .galeria-item:hover::before {
+            width: 200%;
+            height: 200%;
+            opacity: 0.2;
         }
 
         .galeria-item:hover {
-            transform: scale(1.08);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            transform: scale(1.05);
+            border-color: var(--gold-primary);
+            box-shadow: 0 20px 60px var(--shadow-gold);
+        }
+
+        /* Overlay con info al hacer hover */
+        .galeria-item::after {
+            content: attr(data-title);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: var(--gold-primary);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
         }
 
         .galeria-item:hover::after {
-            opacity: 1;
+            transform: translateY(0);
         }
 
         /* ========== CONTACTO ========== */
+        #contacto {
+            background: linear-gradient(180deg, #FFFFFF 0%, var(--cream) 100%);
+            position: relative;
+        }
+
+        #contacto::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('contacto-bg.jpg');
+            /* 
+            IMAGEN PARA CONTACTO:
+            - Imagen del local, fachada, ubicación o ambiente acogedor
+            - Nómbrala: contacto-bg.jpg
+            - Ponla en la misma carpeta que index.html
+            
+            Sugerencias: entrada de la barbería, recepción, zona de espera
+            */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            opacity: 0.03; /* Muy sutil */
+            z-index: 0;
+        }
+
+        #contacto > * {
+            position: relative;
+            z-index: 1;
+        }
+
         .contacto-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            margin-top: 3rem;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
         .info-contacto {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            border-top: 6px solid var(--secondary);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border: 2px solid rgba(212, 175, 55, 0.3);
         }
 
         .info-contacto h3 {
-            color: var(--accent);
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--black);
             margin-bottom: 2rem;
-            font-size: 1.5rem;
-            text-transform: uppercase;
             font-weight: 700;
         }
 
         .info-item {
             margin-bottom: 2rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid #eee;
+            padding: 1.5rem;
+            background: rgba(250, 248, 243, 0.6);
+            border-left: 4px solid var(--gold-primary);
+            transition: all 0.3s ease;
         }
 
-        .info-item:last-child {
-            border-bottom: none;
+        .info-item:hover {
+            transform: translateX(10px);
+            border-left-width: 8px;
         }
 
         .info-item strong {
-            color: var(--primary);
             display: block;
-            margin-bottom: 0.7rem;
-            font-size: 1.05rem;
+            font-size: 1.1rem;
+            color: var(--gold-dark);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
         }
 
         .info-item p {
-            color: #666;
-            line-height: 1.8;
+            color: #555;
+            font-size: 1rem;
         }
 
         .whatsapp-btn {
             display: inline-block;
-            background: #25D366;
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
             color: white;
-            padding: 0.8rem 1.5rem;
-            border-radius: 50px;
             text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
             margin-top: 1rem;
+            transition: all 0.3s ease;
+            border: 2px solid #25D366;
         }
 
         .whatsapp-btn:hover {
-            background: #20ba5a;
-            transform: translateY(-3px);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.4);
         }
 
-        /* ========== FORMULARIO ========== */
         .formulario {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            border-top: 6px solid var(--secondary);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border: 2px solid rgba(212, 175, 55, 0.3);
         }
 
         .formulario h3 {
-            color: var(--accent);
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--black);
             margin-bottom: 2rem;
-            font-size: 1.5rem;
-            text-transform: uppercase;
             font-weight: 700;
         }
 
@@ -490,152 +844,193 @@
 
         .form-group label {
             display: block;
-            color: var(--primary);
+            margin-bottom: 0.5rem;
+            color: var(--charcoal);
             font-weight: 600;
-            margin-bottom: 0.7rem;
+            font-size: 0.95rem;
             text-transform: uppercase;
-            font-size: 0.9rem;
+            letter-spacing: 1px;
         }
 
         .form-group input,
-        .form-group textarea,
-        .form-group select {
+        .form-group select,
+        .form-group textarea {
             width: 100%;
             padding: 1rem;
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            transition: all 0.3s ease;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            background: rgba(255, 255, 255, 0.5);
+            font-family: 'Montserrat', sans-serif;
             font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
         }
 
         .form-group input:focus,
-        .form-group textarea:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: var(--secondary);
-            box-shadow: 0 0 10px rgba(255,215,0,0.2);
-            background-color: #fffef5;
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold-primary);
+            background: white;
+            box-shadow: 0 0 20px var(--shadow-gold);
         }
 
         .form-group textarea {
             resize: vertical;
-            min-height: 120px;
+            min-height: 150px;
         }
 
         /* ========== FOOTER ========== */
         footer {
-            background: linear-gradient(135deg, var(--primary) 0%, #0d0d0d 100%);
-            color: white;
-            padding: 3rem 2rem;
-            margin-top: 5rem;
+            background: linear-gradient(135deg, var(--black) 0%, var(--charcoal) 100%);
+            color: var(--gold-light);
+            padding: 4rem 2rem 2rem;
+            border-top: 3px solid var(--gold-primary);
         }
 
         .footer-content {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
         }
 
         .footer-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
+            gap: 3rem;
+            margin-bottom: 3rem;
         }
 
         .footer-section h4 {
-            color: var(--secondary);
-            margin-bottom: 1rem;
-            text-transform: uppercase;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 1.5rem;
             font-weight: 700;
         }
 
         .footer-section p {
-            color: #aaa;
-            margin-bottom: 0.8rem;
+            margin-bottom: 1rem;
             line-height: 1.8;
+            font-weight: 300;
         }
 
         .footer-section a {
-            color: #aaa;
+            color: var(--gold-light);
             text-decoration: none;
-            transition: color 0.3s ease;
+            transition: all 0.3s ease;
         }
 
         .footer-section a:hover {
-            color: var(--secondary);
-        }
-
-        .footer-bottom {
-            border-top: 2px solid rgba(255,215,0,0.2);
-            padding-top: 2rem;
-            text-align: center;
-            color: #999;
+            color: var(--gold-primary);
+            text-shadow: 0 0 10px var(--shadow-gold);
         }
 
         .social-icons {
             display: flex;
-            gap: 1.5rem;
-            margin-top: 1rem;
+            gap: 1rem;
+            margin-top: 1.5rem;
         }
 
         .social-icons a {
-            display: inline-block;
-            width: 40px;
-            height: 40px;
-            background: var(--secondary);
-            color: var(--primary);
-            text-align: center;
-            line-height: 40px;
-            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            background: rgba(212, 175, 55, 0.2);
+            border: 2px solid var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
             transition: all 0.3s ease;
-            font-weight: bold;
         }
 
         .social-icons a:hover {
-            background: var(--accent);
-            transform: translateY(-5px);
+            background: var(--gold-primary);
+            color: var(--black);
+            transform: translateY(-5px) rotate(5deg);
+            box-shadow: 0 10px 30px var(--shadow-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .footer-bottom p {
+            margin: 0.5rem 0;
+            font-weight: 300;
         }
 
         /* ========== RESPONSIVE ========== */
-        @media (max-width: 768px) {
+        @media (max-width: 1024px) {
             .hero h1 {
-                font-size: 2.5rem;
+                font-size: 4rem;
             }
 
-            .hero p {
-                font-size: 1.1rem;
+            .nosotros-content {
+                grid-template-columns: 1fr;
             }
 
-            .nosotros-content,
             .contacto-container {
                 grid-template-columns: 1fr;
             }
 
             nav ul {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 1.5rem;
+            }
+
+            nav ul {
+                flex-direction: column;
                 gap: 1rem;
-                font-size: 0.75rem;
+                display: none;
+            }
+
+            .hero {
+                padding: 10rem 1.5rem 6rem;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+                letter-spacing: 3px;
+            }
+
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+
+            section {
+                padding: 5rem 1.5rem;
             }
 
             section h2 {
-                font-size: 2rem;
+                font-size: 2.5rem;
+            }
+
+            .servicios-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nosotros-image {
+                font-size: 8rem;
             }
 
             .cta-buttons {
                 flex-direction: column;
-                align-items: center;
             }
 
             .btn {
                 width: 100%;
-                max-width: 300px;
             }
         }
     </style>
 </head>
 <body>
     <!-- ========== HEADER ========== -->
-    <header>
+    <header id="header">
         <div class="header-container">
             <div class="logo">
                 <span class="logo-icon">✂</span>
@@ -653,57 +1048,57 @@
         </div>
     </header>
 
-    <!-- ========== MAIN ========== -->
-    <main>
-        <!-- SECCIÓN HERO -->
-        <section class="hero" id="inicio">
-            <div class="hero-content">
-                <h1>The Barber Shop</h1>
-                <p>Experiencia, tradición y estilo en cada corte</p>
-                <div class="cta-buttons">
-                    <a href="#contacto" class="btn">Agendar Cita</a>
-                    <a href="https://wa.me/525587940893?text=Hola%20The%20Barber%20Shop" class="btn btn-secondary" target="_blank">WhatsApp</a>
-                </div>
+    <!-- ========== HERO SECTION ========== -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">BARBERÍA PREMIUM</p>
+            <h1>THE BARBER SHOP</h1>
+            <p class="hero-tagline">Experiencia, tradición y estilo en cada corte</p>
+            <div class="cta-buttons">
+                <a href="#contacto" class="btn">Agendar Cita</a>
+                <a href="https://wa.me/525587940893?text=Hola%20The%20Barber%20Shop" class="btn btn-secondary" target="_blank">WhatsApp</a>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- SECCIÓN SERVICIOS -->
+    <main>
+        <!-- ========== SERVICIOS ========== -->
         <section id="servicios">
-            <h2>Nuestros Servicios</h2>
-            <p>Ofrecemos los mejores servicios de barbería con profesionales certificados</p>
-            
+            <h2 class="fade-in">Nuestros Servicios</h2>
+            <p class="fade-in">Ofrecemos los mejores servicios de barbería con profesionales certificados</p>
+
             <div class="servicios-grid">
-                <div class="servicio-card">
+                <div class="servicio-card fade-in">
                     <h3>Corte Clásico</h3>
                     <p>Corte tradicional con máquina y tijera, perfecto para mantener tu estilo clásico.</p>
                     <p class="precio">$120 MX</p>
                 </div>
 
-                <div class="servicio-card">
+                <div class="servicio-card fade-in">
                     <h3>Fade Moderno</h3>
                     <p>Corte fade con líneas precisas y degradado profesional. Tendencia actual.</p>
                     <p class="precio">$150 MX</p>
                 </div>
 
-                <div class="servicio-card">
+                <div class="servicio-card fade-in">
                     <h3>Afeitado Premium</h3>
                     <p>Afeitado con crema caliente y toalla húmeda. Experiencia de lujo garantizada.</p>
                     <p class="precio">$180 MX</p>
                 </div>
 
-                <div class="servicio-card">
+                <div class="servicio-card fade-in">
                     <h3>Arreglo de Barba</h3>
                     <p>Recorte, diseño y perfilado de barba con productos premium.</p>
                     <p class="precio">$100 MX</p>
                 </div>
 
-                <div class="servicio-card">
+                <div class="servicio-card fade-in">
                     <h3>Corte + Barba</h3>
                     <p>Combo completo: corte de cabello + arreglo de barba.</p>
                     <p class="precio">$250 MX</p>
                 </div>
 
-                <div class="servicio-card">
+                <div class="servicio-card fade-in">
                     <h3>Tratamiento Capilar</h3>
                     <p>Tratamiento especial para fortalecer y cuidar tu cabello.</p>
                     <p class="precio">$200 MX</p>
@@ -711,12 +1106,12 @@
             </div>
         </section>
 
-        <!-- SECCIÓN NOSOTROS -->
+        <!-- ========== NOSOTROS ========== -->
         <section id="nosotros">
-            <h2>Sobre Nosotros</h2>
+            <h2 class="fade-in">Sobre Nosotros</h2>
             
             <div class="nosotros-content">
-                <div class="nosotros-text">
+                <div class="nosotros-text fade-in">
                     <h3>Tradición y Excelencia desde 2010</h3>
                     <p>
                         The Barber Shop nace de la pasión por el arte de la barbería tradicional. 
@@ -727,7 +1122,7 @@
                         comprometidos con ofrecerte la mejor experiencia en cada visita.
                     </p>
                     
-                    <h3 style="margin-top: 2rem; color: var(--accent);">Por qué elegirnos:</h3>
+                    <h3 style="margin-top: 2rem; color: var(--gold-primary);">Por qué elegirnos:</h3>
                     <ul class="razones-list">
                         <li>Barberos certificados internacionalmente</li>
                         <li>Productos premium importados</li>
@@ -738,34 +1133,34 @@
                     </ul>
                 </div>
 
-                <div class="nosotros-image">
+                <div class="nosotros-image fade-in">
                     🏆
                 </div>
             </div>
         </section>
 
-        <!-- SECCIÓN GALERÍA -->
+        <!-- ========== GALERÍA ========== -->
         <section id="galeria">
-            <h2>Galería de Trabajos</h2>
-            <p>Algunos de nuestros trabajos más destacados</p>
+            <h2 class="fade-in">Galería de Trabajos</h2>
+            <p class="fade-in">Algunos de nuestros trabajos más destacados</p>
 
             <div class="galeria-grid">
-                <div class="galeria-item">Corte 1</div>
-                <div class="galeria-item">Corte 2</div>
-                <div class="galeria-item">Corte 3</div>
-                <div class="galeria-item">Corte 4</div>
-                <div class="galeria-item">Corte 5</div>
-                <div class="galeria-item">Corte 6</div>
+                <div class="galeria-item fade-in" data-title="Fade Moderno"></div>
+                <div class="galeria-item fade-in" data-title="Corte Clásico"></div>
+                <div class="galeria-item fade-in" data-title="Afeitado Premium"></div>
+                <div class="galeria-item fade-in" data-title="Degradado Lateral"></div>
+                <div class="galeria-item fade-in" data-title="Estilo Vintage"></div>
+                <div class="galeria-item fade-in" data-title="Nuestras Herramientas"></div>
             </div>
         </section>
 
-        <!-- SECCIÓN CONTACTO -->
+        <!-- ========== CONTACTO ========== -->
         <section id="contacto">
-            <h2>Contacto</h2>
+            <h2 class="fade-in">Contacto</h2>
             
             <div class="contacto-container">
                 <!-- Información de contacto -->
-                <div class="info-contacto">
+                <div class="info-contacto fade-in">
                     <h3>Información de Contacto</h3>
                     
                     <div class="info-item">
@@ -794,7 +1189,7 @@
                 </div>
 
                 <!-- Formulario de contacto -->
-                <form class="formulario">
+                <form class="formulario fade-in">
                     <h3>Envía tu Consulta</h3>
 
                     <div class="form-group">
@@ -883,19 +1278,51 @@
         </div>
     </footer>
 
-    <!-- Script -->
+    <!-- ========== JAVASCRIPT ========== -->
     <script>
-        // Validar formulario
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer para animaciones al scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        });
+
+        fadeElements.forEach(element => {
+            fadeObserver.observe(element);
+        });
+
+        // Validación del formulario
         document.querySelector('.formulario')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
             const nombre = document.getElementById('nombre').value.trim();
             const email = document.getElementById('email').value.trim();
             const mensaje = document.getElementById('mensaje').value.trim();
             
             if (!nombre || !email || !mensaje) {
-                e.preventDefault();
                 alert('Por favor completa todos los campos requeridos');
             } else {
                 alert('¡Consulta enviada correctamente! Pronto nos pondremos en contacto.');
+                this.reset();
             }
         });
 
@@ -905,9 +1332,24 @@
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
+                    const headerHeight = document.getElementById('header').offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
                 }
             });
+        });
+
+        // Parallax effect en hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero && scrolled < hero.offsetHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
         });
     </script>
 </body>
